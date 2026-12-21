@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Interactive Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>TaskFlow</h1>
+    <span>Interactive Dashboard</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h2>Dashboard Overview</h2>
+        <p>Manage and track your records easily.</p>
+      </div>
+      <button id="export-btn" class="secondary-btn">Export CSV</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <p>Total Records</p>
+        <h2 id="total-count">0</h2>
+      </article>
+      <article class="stat-card">
+        <p>Active</p>
+        <h2 id="active-count">0</h2>
+      </article>
+      <article class="stat-card">
+        <p>Pending</p>
+        <h2 id="pending-count">0</h2>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Manage Records</h2>
+      <div class="filters">
+        <input type="search" id="search-input"
+          placeholder="Search records...">
+
+        <select id="category-filter">
+          <option value="all">All Categories</option>
+          <option value="Design">Design</option>
+          <option value="Development">Development</option>
+          <option value="Marketing">Marketing</option>
+        </select>
+
+        <select id="status-filter">
+          <option value="all">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" hidden>No records found.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Add New Record</h2>
+      <form id="add-form">
+        <input id="name-input" type="text"
+          placeholder="Enter name" required>
+
+        <select id="new-category" required>
+          <option value="">Select category</option>
+          <option value="Design">Design</option>
+          <option value="Development">Development</option>
+          <option value="Marketing">Marketing</option>
+        </select>
+
+        <select id="new-status" required>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+        </select>
+
+        <button type="submit">Add Record</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>TaskFlow Dashboard | Day 1 Project</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
